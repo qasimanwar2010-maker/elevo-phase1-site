@@ -1,53 +1,81 @@
 <!doctype html>
-<html><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/>
-<title>Elevo v2 Prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0F0D0A;--card:#1C1812;--text:#F5F0E8;--muted:#9A8A78;--amber:#F59E0B;--green:#10B981}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif}
-.wrap{max-width:460px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid rgba(245,158,11,.2);border-radius:18px;padding:14px;margin:12px 0}
-.btn{background:linear-gradient(135deg,#F59E0B,#FBBF24);border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
-.small{font-size:12px;color:var(--muted)}
-.tabs{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;background:#1b1612ee;display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid rgba(245,158,11,.2)}
-.tab{background:none;border:0;color:var(--muted);font-weight:700}.tab.active{color:var(--amber)}
-.hidden{display:none}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(245,158,11,.35);color:var(--amber);font-size:11px}
-</style></head>
+<html>
+<head>
+  <meta charset='utf-8'/>
+  <meta name='viewport' content='width=device-width,initial-scale=1'/>
+  <title>Elevo v2 Prototype</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0B0B12; --bg2:#12131C; --card:rgba(255,255,255,.04); --stroke:rgba(255,255,255,.09);
+      --text:#EEF1FF; --muted:#A3A9C6; --violet:#8B5CF6; --emerald:#10B981;
+    }
+    *{box-sizing:border-box} body{margin:0;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(1200px 600px at 0% 0%, #1A1533 0%, var(--bg) 45%),radial-gradient(900px 500px at 100% 0%, #0E2D28 0%, transparent 40%),linear-gradient(180deg,var(--bg2),var(--bg));min-height:100vh}
+    .wrap{max-width:460px;margin:0 auto;padding:18px 16px 120px;position:relative}
+    .glass{background:var(--card);border:1px solid var(--stroke);backdrop-filter:blur(12px);border-radius:22px}
+    .card{padding:16px;margin:12px 0}
+    h1,h2{font-family:'Playfair Display',serif;line-height:1.2;margin:0 0 10px}
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)} .small{font-size:12px;color:var(--muted)}
+    .btn{border:0;border-radius:14px;padding:13px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+    .btn-primary{background:linear-gradient(135deg,var(--violet),#7C3AED);color:white;box-shadow:0 10px 24px rgba(139,92,246,.35)}
+    .btn-secondary{background:linear-gradient(135deg,var(--emerald),#059669);color:#06281f}
+    .tag{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(139,92,246,.4);color:#C9B3FF;background:rgba(139,92,246,.14)}
+    .top-brand{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D7C6FF;font-size:12px;margin-bottom:14px}
+    .tabs{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;padding:10px 8px 16px;display:flex;justify-content:space-around;background:rgba(11,11,18,.86);backdrop-filter:blur(16px);border-top:1px solid var(--stroke)}
+    .tab{background:none;border:0;color:var(--muted);font-weight:700;font-size:12px}.tab.active{color:#D6E6FF}
+    .hidden{display:none}
+    .orbs:before,.orbs:after{content:"";position:absolute;filter:blur(40px);opacity:.45;z-index:-1;border-radius:50%}
+    .orbs:before{width:190px;height:190px;background:var(--violet);top:-30px;right:-40px}
+    .orbs:after{width:160px;height:160px;background:var(--emerald);bottom:120px;left:-30px}
+  </style>
+</head>
 <body>
-<div class='wrap' id='onboarding'>
-  <h1 style='font-family:Playfair Display'>Inspiration.<br/>Not comparison.</h1>
-  <p>Share real wins. Take tiny actions. Grow with 7 people who actually know you.</p>
-  <button class='btn' onclick='step=1;renderOnboard()'>Begin →</button>
-  <p style='color:var(--amber);font-weight:700'>Try one 30-second action now. →</p>
-  <p class='small'>No followers. No public likes. No fake flex.</p>
-</div>
+  <div class='wrap orbs' id='onboarding'>
+    <div class='top-brand'>ELEVO</div>
+    <div class='glass card'>
+      <h1>Inspiration.<br/>Not comparison.</h1>
+      <p class='muted'>Share real wins. Take tiny actions. Grow with 7 people who actually know you.</p>
+      <button class='btn btn-primary' style='width:100%;margin-top:8px' onclick='step=1;renderOnboard()'>Begin →</button>
+      <p style='color:#BDA2FF;font-weight:700;margin-top:12px'>Try one 30-second action now.</p>
+      <p class='small'>No followers. No public likes. No fake flex.</p>
+    </div>
+  </div>
 
-<div class='wrap hidden' id='app'>
-  <section id='feed' class='screen'>
-    <h2 style='font-family:Playfair Display'>Your Feed</h2>
-    <div class='card'><span class='pill'>Mindset</span><p>Started leaving my phone outside my bedroom. Day 14.</p><div class='small'>⚡ 30 sec action</div><p>Put your phone outside your room tonight.</p><button class='btn' onclick='doCount++;document.getElementById("count").innerText=doCount'>Doing This Too</button> <span class='small' id='count'>247</span></div>
-  </section>
-  <section id='missions' class='screen hidden'><h2 style='font-family:Playfair Display'>Missions</h2><div class='card'>5 daily micro tasks. Under 10 min.</div></section>
-  <section id='circles' class='screen hidden'><h2 style='font-family:Playfair Display'>Nova Circle</h2><div class='card'>7 people. Closed. Streak visible to circle only.</div></section>
-  <section id='growth' class='screen hidden'><h2 style='font-family:Playfair Display'>Growth</h2><div class='card'>Shareable growth cards. Weekly momentum graph.</div></section>
-  <section id='profile' class='screen hidden'><h2 style='font-family:Playfair Display'>Profile</h2><div class='card'>Actions taken, not followers.</div></section>
-</div>
+  <div class='wrap hidden' id='app'>
+    <section id='feed' class='screen'>
+      <h2>Your Feed</h2>
+      <div class='glass card'>
+        <span class='tag'>Mindset</span>
+        <p style='margin-top:8px'>Started leaving my phone outside my bedroom. Day 14.</p>
+        <p class='small'>⚡ 30 sec action · Put your phone outside your room tonight.</p>
+        <div style='display:flex;justify-content:space-between;align-items:center;margin-top:10px'>
+          <button class='btn btn-primary' onclick='doCount++;document.getElementById("count").innerText=doCount'>Doing This Too</button>
+          <span class='small'><b id='count'>247</b> doing this</span>
+        </div>
+      </div>
+    </section>
+    <section id='missions' class='screen hidden'><h2>Missions</h2><div class='glass card'>5 daily micro tasks. Under 10 min. XP + streak momentum.</div></section>
+    <section id='circles' class='screen hidden'><h2>Nova Circle</h2><div class='glass card'>7 people. Closed. Check-ins visible only to circle.</div></section>
+    <section id='growth' class='screen hidden'><h2>Growth</h2><div class='glass card'>Shareable growth cards + weekly momentum graph.</div></section>
+    <section id='profile' class='screen hidden'><h2>Profile</h2><div class='glass card'>Actions taken, not followers.</div></section>
+  </div>
 
-<div class='tabs hidden' id='tabs'>
-  <button class='tab active' onclick='show("feed",this)'>Feed</button>
-  <button class='tab' onclick='show("missions",this)'>Missions</button>
-  <button class='tab' onclick='show("circles",this)'>Circles</button>
-  <button class='tab' onclick='show("growth",this)'>Growth</button>
-  <button class='tab' onclick='show("profile",this)'>You</button>
-</div>
+  <div class='tabs hidden' id='tabs'>
+    <button class='tab active' onclick='show("feed",this)'>Feed</button>
+    <button class='tab' onclick='show("missions",this)'>Missions</button>
+    <button class='tab' onclick='show("circles",this)'>Circles</button>
+    <button class='tab' onclick='show("growth",this)'>Growth</button>
+    <button class='tab' onclick='show("profile",this)'>You</button>
+  </div>
+
 <script>
 let step=0,doCount=247;
 function renderOnboard(){
- const el=document.getElementById('onboarding');
- if(step===1) el.innerHTML=`<h2 style='font-family:Playfair Display'>What do people call you?</h2><input id='nm' style='width:100%;padding:12px;border-radius:12px;background:#252018;border:1px solid #443; color:#fff'><br><br><button class='btn' onclick='if(nm.value.trim()) {window.user=nm.value.trim();step=2;renderOnboard();}'>Continue →</button>`;
- if(step===2) el.innerHTML=`<h2 style='font-family:Playfair Display'>What are you here for?</h2><button class='btn' onclick='step=3;renderOnboard()'>Pick goal & continue →</button>`;
- if(step===3) el.innerHTML=`<p class='pill'>First action — 30 seconds</p><h2 style='font-family:Playfair Display'>Do this one thing. Right now.</h2><div class='card'><p>Take a deep breath. Exhale slowly. Notice your shoulders.</p></div><button class='btn' onclick='enterApp()'>✓ Done — Enter Elevo</button><p class='small'>No followers. No public likes. Just real growth.</p>`;
+  const el=document.getElementById('onboarding');
+  if(step===1) el.innerHTML=`<div class='top-brand'>ELEVO</div><div class='glass card'><h2>What do people call you?</h2><input id='nm' placeholder='e.g. Zara' style='width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:#fff'><br><br><button class='btn btn-primary' style='width:100%' onclick='if(nm.value.trim()){window.user=nm.value.trim();step=2;renderOnboard();}'>Continue →</button></div>`;
+  if(step===2) el.innerHTML=`<div class='top-brand'>ELEVO</div><div class='glass card'><h2>What are you here for?</h2><p class='muted'>Pick one focus. Your feed adapts around it.</p><button class='btn btn-primary' style='width:100%' onclick='step=3;renderOnboard()'>Choose goal & continue →</button></div>`;
+  if(step===3) el.innerHTML=`<div class='top-brand'>ELEVO</div><div class='glass card'><span class='tag'>First action — 30 seconds</span><h2 style='margin-top:10px'>Do this one thing. Right now.</h2><div class='glass card' style='margin:8px 0 12px'><p>Take a deep breath. Exhale slowly. Relax your shoulders.</p></div><button class='btn btn-secondary' style='width:100%' onclick='enterApp()'>✓ Done — Enter Elevo</button><p class='small' style='margin-top:10px'>No followers. No public likes. Just real growth.</p></div>`;
 }
 function enterApp(){document.getElementById('onboarding').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('tabs').classList.remove('hidden')}
 function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active')}
